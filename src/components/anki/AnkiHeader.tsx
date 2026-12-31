@@ -51,9 +51,11 @@ export const AnkiHeader: React.FC<AnkiHeaderProps> = ({
             onClick={() => onSelectTab('decks')}
             className="flex items-center gap-2.5 group text-left shrink-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0 group-active:scale-95 transition-transform">
-              IB
-            </div>
+            <img
+              src="/logo.png"
+              alt="Inglês de Bolso"
+              className="w-9 h-9 rounded-xl shadow-sm shrink-0 object-cover group-active:scale-95 transition-transform"
+            />
             <div className="whitespace-nowrap">
               <span className="font-extrabold text-slate-900 text-base tracking-tight block leading-none">
                 Inglês de Bolso
