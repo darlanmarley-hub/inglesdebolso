@@ -66,6 +66,7 @@ export function calculateNextSRS(
   nowMs: number = Date.now()
 ): CardSRSState {
   const today = getLocalDateString(new Date(nowMs));
+  const firstStudiedDate = prev.firstStudiedDate || today;
   let { status, interval, easeFactor, reps, lapses } = prev;
 
   if (rating === 'again') {
@@ -83,6 +84,7 @@ export function calculateNextSRS(
       dueDate: today,
       dueTimestamp: nowMs + 60 * 1000, // 1 min in current session
       lastReviewedAt: nowMs,
+      firstStudiedDate,
     };
   }
 
@@ -102,6 +104,7 @@ export function calculateNextSRS(
       dueDate: nextDate,
       dueTimestamp: new Date(`${nextDate}T00:00:00`).getTime(),
       lastReviewedAt: nowMs,
+      firstStudiedDate,
     };
   }
 
@@ -125,6 +128,7 @@ export function calculateNextSRS(
       dueDate: nextDate,
       dueTimestamp: new Date(`${nextDate}T00:00:00`).getTime(),
       lastReviewedAt: nowMs,
+      firstStudiedDate,
     };
   }
 
@@ -147,6 +151,7 @@ export function calculateNextSRS(
     dueDate: nextDate,
     dueTimestamp: new Date(`${nextDate}T00:00:00`).getTime(),
     lastReviewedAt: nowMs,
+    firstStudiedDate,
   };
 }
 
@@ -190,12 +195,13 @@ export function getDeckCounts(
     if (!state || state.status === 'new') {
       rawNew += 1;
     } else {
-      // Check if this card was first studied today (reps === 1 or reviewed today and not new)
-      if (state.lastReviewedAt) {
-        const reviewedDay = getLocalDateString(new Date(state.lastReviewedAt));
-        if (reviewedDay === today && state.reps === 1) {
-          newStudiedTodayInDeck += 1;
-        }
+      const studiedNewToday =
+        state.firstStudiedDate === today ||
+        (Boolean(state.lastReviewedAt) &&
+          getLocalDateString(new Date(state.lastReviewedAt!)) === today &&
+          state.reps === 1);
+      if (studiedNewToday) {
+        newStudiedTodayInDeck += 1;
       }
       if (state.dueDate <= today) {
         if (state.status === 'learning') {
@@ -208,7 +214,7 @@ export function getDeckCounts(
   }
 
   const remainingNewQuota = Math.max(0, newCardsPerDay - newStudiedTodayInDeck);
-  const newCount = deckId === 'all' ? rawNew : Math.min(rawNew, remainingNewQuota);
+  const newCount = Math.min(rawNew, remainingNewQuota);
 
   return {
     newCount,
@@ -237,11 +243,13 @@ export function buildStudyQueue(
     if (!state || state.status === 'new') {
       newCards.push(card);
     } else {
-      if (state.lastReviewedAt) {
-        const reviewedDay = getLocalDateString(new Date(state.lastReviewedAt));
-        if (reviewedDay === today && state.reps === 1) {
-          newStudiedToday += 1;
-        }
+      const studiedNewToday =
+        state.firstStudiedDate === today ||
+        (Boolean(state.lastReviewedAt) &&
+          getLocalDateString(new Date(state.lastReviewedAt!)) === today &&
+          state.reps === 1);
+      if (studiedNewToday) {
+        newStudiedToday += 1;
       }
       if (state.dueDate <= today) {
         if (state.status === 'learning') {
@@ -260,9 +268,7 @@ export function buildStudyQueue(
     [shuffledNew[i], shuffledNew[j]] = [shuffledNew[j], shuffledNew[i]];
   }
 
-  const allowedNew = deckId === 'all'
-    ? shuffledNew.slice(0, newCardsPerDay)
-    : shuffledNew.slice(0, Math.max(0, newCardsPerDay - newStudiedToday));
+  const allowedNew = shuffledNew.slice(0, Math.max(0, newCardsPerDay - newStudiedToday));
 
   // Anki order: learning first, then due reviews, then new cards
   return [...learningCards, ...reviewCards, ...allowedNew];
@@ -345,6 +351,40 @@ export const srsStorage = {
 
   saveSettings(settings: AnkiSettings): void {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  },
+};
+
+export interface SavedStudySession {
+  deckId: string;
+  queueIds: string[];
+  reviewedCount: number;
+  date: string;
+}
+
+const ACTIVE_SESSION_KEY = 'idb_active_study_session_v1';
+
+export const activeSessionStorage = {
+  get(): SavedStudySession | null {
+    try {
+      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as SavedStudySession;
+      if (parsed.date !== getLocalDateString()) {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  },
+
+  save(session: SavedStudySession): void {
+    localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session));
+  },
+
+  clear(): void {
+    localStorage.removeItem(ACTIVE_SESSION_KEY);
   },
 };
 

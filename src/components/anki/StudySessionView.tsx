@@ -16,8 +16,10 @@ import {
   ReviewRating,
 } from '../../types';
 import {
+  activeSessionStorage,
   calculateNextSRS,
   createInitialCardState,
+  getLocalDateString,
   previewIntervals,
 } from '../../lib/srs';
 import { speechService } from '../../lib/speech';
@@ -27,6 +29,7 @@ interface StudySessionViewProps {
   deckName: string;
   decks: AnkiDeck[];
   initialQueue: AnkiCard[];
+  initialReviewedCount?: number;
   srsMap: Record<string, CardSRSState>;
   settings: AnkiSettings;
   onRateCard: (cardId: string, nextState: CardSRSState, rating: ReviewRating, elapsedSeconds: number) => void;
@@ -39,6 +42,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   deckName,
   decks,
   initialQueue,
+  initialReviewedCount = 0,
   srsMap,
   settings,
   onRateCard,
@@ -48,8 +52,22 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   const [queue, setQueue] = useState<AnkiCard[]>(initialQueue);
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [reviewedCount, setReviewedCount] = useState<number>(0);
+  const [reviewedCount, setReviewedCount] = useState<number>(initialReviewedCount);
   const cardStartTimeRef = useRef<number>(Date.now());
+
+  // Persist remaining queue & progress immediately so closing/reopening resumes exact spot
+  useEffect(() => {
+    if (queue.length > 0) {
+      activeSessionStorage.save({
+        deckId,
+        queueIds: queue.map((c) => c.id),
+        reviewedCount,
+        date: getLocalDateString(),
+      });
+    } else {
+      activeSessionStorage.clear();
+    }
+  }, [deckId, queue, reviewedCount]);
 
   const currentCard = queue[0] || null;
   const currentDeck = currentCard

@@ -115,6 +115,7 @@ export interface CardSRSState {
   dueDate: string; // YYYY-MM-DD (local)
   dueTimestamp: number; // epoch ms
   lastReviewedAt?: number;
+  firstStudiedDate?: string; // YYYY-MM-DD when card left 'new'
 }
 
 export interface DailyStudyLog {

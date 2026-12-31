@@ -14,6 +14,7 @@ import {
   saveGeneratedCards,
 } from './lib/phraseGenerator';
 import {
+  activeSessionStorage,
   buildStudyQueue,
   calculateStreak,
   getDeckCounts,
@@ -31,7 +32,9 @@ import { youtubeStorage } from './lib/youtube';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AnkiTab>('decks');
-  const [studyingDeckId, setStudyingDeckId] = useState<string | null>(null);
+  const [studyingDeckId, setStudyingDeckId] = useState<string | null>(
+    () => activeSessionStorage.get()?.deckId || null
+  );
 
   const [generatedCards, setGeneratedCards] = useState<AnkiCard[]>(() =>
     loadGeneratedCards()
@@ -173,16 +176,33 @@ export function App() {
     rating: ReviewRating,
     elapsedSeconds: number
   ) => {
-    setSrsMap((prev) => ({
-      ...prev,
-      [cardId]: nextState,
-    }));
+    setSrsMap((prev) => {
+      const updated = {
+        ...prev,
+        [cardId]: nextState,
+      };
+      srsStorage.saveSRSMap(updated);
+      return updated;
+    });
     const updatedLogs = srsStorage.recordStudy(rating, elapsedSeconds);
     setLogs(updatedLogs);
   };
 
   const studyQueue = useMemo(() => {
     if (!studyingDeckId) return [];
+    const currentSaved = activeSessionStorage.get();
+    if (currentSaved && currentSaved.deckId === studyingDeckId && currentSaved.queueIds.length > 0) {
+      const cardById = new Map(allCards.map((c) => [c.id, c]));
+      const restored = currentSaved.queueIds
+        .map((id) => cardById.get(id))
+        .filter((c): c is AnkiCard => {
+          if (!c) return false;
+          const st = srsMap[c.id];
+          // Keep only if still new or due today (not already scheduled for tomorrow+)
+          return !st || st.status === 'new' || st.dueDate <= today;
+        });
+      if (restored.length > 0) return restored;
+    }
     return buildStudyQueue(
       studyingDeckId,
       allCards,
@@ -190,6 +210,12 @@ export function App() {
       settings.newCardsPerDay,
       today
     );
+  }, [studyingDeckId]);
+
+  const initialReviewedForSession = useMemo(() => {
+    if (!studyingDeckId) return 0;
+    const currentSaved = activeSessionStorage.get();
+    return currentSaved?.deckId === studyingDeckId ? currentSaved.reviewedCount : 0;
   }, [studyingDeckId]);
 
   const studyingDeckName = useMemo(() => {
@@ -230,11 +256,15 @@ export function App() {
             deckName={studyingDeckName}
             decks={allDecks}
             initialQueue={studyQueue}
+            initialReviewedCount={initialReviewedForSession}
             srsMap={srsMap}
             settings={settings}
             onRateCard={handleRateCard}
             onGenerateMoreInSession={handleGenerateMoreInSession}
-            onFinish={() => setStudyingDeckId(null)}
+            onFinish={() => {
+              activeSessionStorage.clear();
+              setStudyingDeckId(null);
+            }}
           />
         ) : (
           <>
