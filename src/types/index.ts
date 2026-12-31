@@ -128,10 +128,13 @@ export interface DailyStudyLog {
   easyCount: number;
 }
 
+export type VoicePreset = 'female_us' | 'male_us' | 'female_uk';
+
 export interface AnkiSettings {
   newCardsPerDay: number;
   autoPlayAudio: boolean;
   reminderEnabled: boolean;
   reminderTime: string; // HH:mm
   lastReminderDate?: string;
+  voicePreset?: VoicePreset;
 }

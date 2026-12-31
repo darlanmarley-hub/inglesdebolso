@@ -14,6 +14,7 @@ import {
   AnkiSettings,
   CardSRSState,
   ReviewRating,
+  VoicePreset,
 } from '../../types';
 import {
   activeSessionStorage,
@@ -22,7 +23,7 @@ import {
   getLocalDateString,
   previewIntervals,
 } from '../../lib/srs';
-import { speechService } from '../../lib/speech';
+import { speechService, VOICE_OPTIONS } from '../../lib/speech';
 
 interface StudySessionViewProps {
   deckId: string;
@@ -53,6 +54,9 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [reviewedCount, setReviewedCount] = useState<number>(initialReviewedCount);
+  const [voicePreset, setVoicePreset] = useState<VoicePreset>(() =>
+    speechService.getPreset()
+  );
   const cardStartTimeRef = useRef<number>(Date.now());
 
   // Persist remaining queue & progress immediately so closing/reopening resumes exact spot
@@ -78,6 +82,14 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     setIsPlaying(true);
     speechService.speak(text, rate, () => setIsPlaying(false));
   }, []);
+
+  const handleSelectVoice = (preset: VoicePreset) => {
+    setVoicePreset(preset);
+    speechService.setPreset(preset);
+    if (currentCard) {
+      playAudio(currentCard.english, 1.0);
+    }
+  };
 
   useEffect(() => {
     if (!currentCard) {
@@ -282,6 +294,28 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
               <Turtle className="w-5 h-5 text-slate-600" />
               <span>Devagar</span>
             </button>
+          </div>
+
+          {/* 3 Voice Selector (Female & Male) */}
+          <div className="flex items-center justify-center gap-1.5 mt-4 bg-slate-100/80 p-1 rounded-xl border border-slate-200/70">
+            {VOICE_OPTIONS.map((v) => {
+              const active = voicePreset === v.id;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => handleSelectVoice(v.id)}
+                  title={v.label}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    active
+                      ? 'bg-white text-blue-700 shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {v.shortLabel}
+                </button>
+              );
+            })}
           </div>
         </div>
 
