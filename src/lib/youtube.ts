@@ -11,6 +11,7 @@ export interface YouTubeVideoInfo {
   title: string;
   author?: string;
   thumbnailUrl: string;
+  autoTranscript?: string;
 }
 
 export function extractYouTubeVideoId(input: string): string | null {
@@ -54,29 +55,45 @@ export async function fetchYouTubeVideoInfo(urlOrId: string): Promise<YouTubeVid
   const canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
+  let title = `Vídeo YouTube (${videoId})`;
+  let author: string | undefined;
+  let autoTranscript: string | undefined;
+
+  // 1. Try local Vite backend endpoint first (fetches real title + English captions)
+  try {
+    const trRes = await fetch(`/api/youtube-transcript?v=${encodeURIComponent(videoId)}`);
+    if (trRes.ok) {
+      const trData = await trRes.json();
+      if (trData?.title) title = trData.title;
+      if (trData?.ok && trData?.transcript) {
+        autoTranscript = trData.transcript;
+      }
+    }
+  } catch {
+    // ignore if running static build without dev middleware
+  }
+
+  // 2. Fetch oEmbed metadata for author / fallback title
   try {
     const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(canonicalUrl)}`);
     if (res.ok) {
       const data = await res.json();
-      if (data && data.title) {
-        return {
-          videoId,
-          url: canonicalUrl,
-          title: data.title,
-          author: data.author_name,
-          thumbnailUrl: data.thumbnail_url || thumbnailUrl,
-        };
+      if (data?.title && title.startsWith('Vídeo YouTube')) {
+        title = data.title;
       }
+      if (data?.author_name) author = data.author_name;
     }
   } catch {
-    // Fallback to generic title if offline/blocked
+    // ignore
   }
 
   return {
     videoId,
     url: canonicalUrl,
-    title: `Vídeo YouTube (${videoId})`,
+    title,
+    author,
     thumbnailUrl,
+    autoTranscript,
   };
 }
 
@@ -160,7 +177,7 @@ export async function generateCardsFromYouTube(params: {
   };
 
   const apiKey = storageService.getGeminiApiKey().trim();
-  const cleanTranscript = (transcript || '').trim();
+  const cleanTranscript = (transcript || video.autoTranscript || '').trim();
 
   // 1. Try Gemini AI if user provided an API key
   if (apiKey) {

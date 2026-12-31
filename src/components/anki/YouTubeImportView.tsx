@@ -46,6 +46,9 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
     try {
       const info = await fetchYouTubeVideoInfo(target);
       setVideoInfo(info);
+      if (info.autoTranscript && !transcriptInput.trim()) {
+        setTranscriptInput(info.autoTranscript);
+      }
     } catch (err: any) {
       setVideoInfo(null);
       setErrorMsg(err?.message || 'Não foi possível ler este link do YouTube.');
@@ -184,6 +187,11 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
               {videoInfo.author && (
                 <p className="text-[11px] text-slate-500 truncate mt-0.5">
                   {videoInfo.author}
+                </p>
+              )}
+              {videoInfo.autoTranscript && (
+                <p className="text-[11px] font-bold text-emerald-700 mt-1">
+                  Legendas do vídeo capturadas automaticamente!
                 </p>
               )}
             </div>

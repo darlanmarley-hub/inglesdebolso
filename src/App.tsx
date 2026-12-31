@@ -220,9 +220,10 @@ export function App() {
           setActiveTab('stats');
         }}
         dueTodayCount={dueTodayCount}
+        hideBottomNav={Boolean(studyingDeckId)}
       />
 
-      <main className="flex-1 w-full pb-10">
+      <main className={`flex-1 w-full ${studyingDeckId ? 'pb-4' : 'pb-24 sm:pb-10'}`}>
         {studyingDeckId ? (
           <StudySessionView
             deckId={studyingDeckId}

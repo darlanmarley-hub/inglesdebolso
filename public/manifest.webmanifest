@@ -1,0 +1,18 @@
+{
+  "name": "Inglês de Bolso",
+  "short_name": "Inglês de Bolso",
+  "description": "Revisão diária de inglês estilo Anki com áudio, repetição espaçada e YouTube.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
