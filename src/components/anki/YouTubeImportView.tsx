@@ -106,10 +106,10 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
               <Youtube className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                 Criar Frases de Vídeo do YouTube
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm sm:text-xs text-slate-500">
                 Cole um vídeo em inglês para gerar um baralho de revisão no Anki.
               </p>
             </div>
@@ -145,8 +145,8 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
         )}
 
         {/* YouTube URL Input */}
-        <div className="space-y-1.5">
-          <label className="block text-xs font-bold text-slate-700">
+        <div className="space-y-2">
+          <label className="block text-sm sm:text-xs font-bold text-slate-700">
             Link do vídeo no YouTube
           </label>
           <div className="flex gap-2">
@@ -160,12 +160,12 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
                 }
               }}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
             <button
               onClick={() => handleFetchVideo()}
               disabled={isLoadingVideo || !urlInput.trim()}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-xs font-bold text-slate-700 transition-colors shrink-0"
+              className="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-sm font-bold text-slate-700 transition-colors shrink-0"
             >
               {isLoadingVideo ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Carregar'}
             </button>
@@ -221,7 +221,7 @@ export const YouTubeImportView: React.FC<YouTubeImportViewProps> = ({
         <button
           onClick={handleCreateDeck}
           disabled={isGenerating || !urlInput.trim()}
-          className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-4 sm:py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-base sm:text-sm flex items-center justify-center gap-2 transition-colors"
         >
           {isGenerating ? (
             <>

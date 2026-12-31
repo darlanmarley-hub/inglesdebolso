@@ -197,7 +197,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   const intervals = previewIntervals(cardState);
 
   return (
-    <div className="max-w-xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-[calc(100vh-80px)] animate-fade-in">
+    <div className="max-w-xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col min-h-[calc(100vh-84px)] animate-fade-in">
       {/* Top Study Bar */}
       <div className="flex items-center justify-between mb-4">
         <button
@@ -205,17 +205,17 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             speechService.cancel();
             onFinish();
           }}
-          className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-200/60 transition-colors"
+          className="flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl hover:bg-slate-200/60 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-5 h-5 sm:w-4 sm:h-4" />
           <span>Baralhos</span>
         </button>
 
-        <div className="text-xs sm:text-sm font-bold text-slate-700 truncate max-w-[150px] sm:max-w-xs">
+        <div className="text-sm font-bold text-slate-700 truncate max-w-[140px] sm:max-w-xs">
           {deckName}
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-bold tabular-nums bg-white px-3 py-1 rounded-full border border-slate-200">
+        <div className="flex items-center gap-2 text-sm font-extrabold tabular-nums bg-white px-3.5 py-1.5 rounded-full border border-slate-200">
           <span className="text-blue-600">{newRemaining}</span>
           <span className="text-slate-300">+</span>
           <span className="text-rose-600">{learningRemaining}</span>
@@ -225,38 +225,38 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
       </div>
 
       {/* Minimalist Flashcard */}
-      <div className="flex-1 flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-8">
+      <div className="flex-1 flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
         <div className="flex flex-col items-center text-center my-auto py-4">
           {currentDeck && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-5">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-sm font-semibold mb-6">
               <span>{currentDeck.icon}</span>
               <span>{currentDeck.name}</span>
             </span>
           )}
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-6">
+          <h1 className="text-[28px] sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-7">
             {currentCard.english}
           </h1>
 
-          <div className="flex items-center justify-center gap-2.5">
+          <div className="flex items-center justify-center gap-3">
             <button
               onClick={() => playAudio(currentCard.english, 1.0)}
-              className={`px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition-all border ${
+              className={`px-5 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all border ${
                 isPlaying
                   ? 'bg-blue-600 text-white border-blue-600'
                   : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
               }`}
             >
-              <Volume2 className={`w-4 h-4 ${isPlaying ? 'animate-pulse' : ''}`} />
+              <Volume2 className={`w-5 h-5 ${isPlaying ? 'animate-pulse' : ''}`} />
               <span>Ouvir</span>
             </button>
 
             <button
               onClick={() => playAudio(currentCard.english, 0.7)}
               title="Ouvir devagar (0.7x)"
-              className="px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="px-4 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
             >
-              <Turtle className="w-4 h-4 text-slate-600" />
+              <Turtle className="w-5 h-5 text-slate-600" />
               <span>Devagar</span>
             </button>
           </div>
@@ -265,7 +265,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         {/* Back of Card: Clean Portuguese Translation Only */}
         {isRevealed && (
           <div className="border-t border-slate-200 pt-6 mt-4 text-center animate-fade-in">
-            <p className="text-xl sm:text-2xl font-bold text-emerald-700">
+            <p className="text-2xl sm:text-3xl font-extrabold text-emerald-700 leading-snug">
               {currentCard.portuguese}
             </p>
           </div>
@@ -276,51 +276,51 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
           {!isRevealed ? (
             <button
               onClick={() => setIsRevealed(true)}
-              className="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all"
+              className="w-full py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-base flex items-center justify-center gap-2 transition-all"
             >
-              <Eye className="w-4 h-4" />
+              <Eye className="w-5 h-5" />
               <span>Mostrar Resposta</span>
             </button>
           ) : (
             <div className="grid grid-cols-4 gap-2 sm:gap-3">
               <button
                 onClick={() => handleRate('again')}
-                className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-[0.97] border border-rose-200 text-rose-700 transition-all"
+                className="flex flex-col items-center justify-center py-3.5 px-1 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-[0.97] border border-rose-200 text-rose-700 transition-all"
               >
-                <span className="text-[11px] font-semibold opacity-80 mb-0.5">
+                <span className="text-xs font-semibold opacity-80 mb-0.5">
                   {intervals.again}
                 </span>
-                <span className="text-xs sm:text-sm font-extrabold">Errei</span>
+                <span className="text-sm font-extrabold">Errei</span>
               </button>
 
               <button
                 onClick={() => handleRate('hard')}
-                className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-[0.97] border border-amber-200 text-amber-800 transition-all"
+                className="flex flex-col items-center justify-center py-3.5 px-1 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-[0.97] border border-amber-200 text-amber-800 transition-all"
               >
-                <span className="text-[11px] font-semibold opacity-80 mb-0.5">
+                <span className="text-xs font-semibold opacity-80 mb-0.5">
                   {intervals.hard}
                 </span>
-                <span className="text-xs sm:text-sm font-extrabold">Difícil</span>
+                <span className="text-sm font-extrabold">Difícil</span>
               </button>
 
               <button
                 onClick={() => handleRate('good')}
-                className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.97] border border-emerald-200 text-emerald-700 transition-all"
+                className="flex flex-col items-center justify-center py-3.5 px-1 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.97] border border-emerald-200 text-emerald-700 transition-all"
               >
-                <span className="text-[11px] font-semibold opacity-80 mb-0.5">
+                <span className="text-xs font-semibold opacity-80 mb-0.5">
                   {intervals.good}
                 </span>
-                <span className="text-xs sm:text-sm font-extrabold">Bom</span>
+                <span className="text-sm font-extrabold">Bom</span>
               </button>
 
               <button
                 onClick={() => handleRate('easy')}
-                className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-xl bg-blue-50 hover:bg-blue-100 active:scale-[0.97] border border-blue-200 text-blue-700 transition-all"
+                className="flex flex-col items-center justify-center py-3.5 px-1 rounded-2xl bg-blue-50 hover:bg-blue-100 active:scale-[0.97] border border-blue-200 text-blue-700 transition-all"
               >
-                <span className="text-[11px] font-semibold opacity-80 mb-0.5">
+                <span className="text-xs font-semibold opacity-80 mb-0.5">
                   {intervals.easy}
                 </span>
-                <span className="text-xs sm:text-sm font-extrabold">Fácil</span>
+                <span className="text-sm font-extrabold">Fácil</span>
               </button>
             </div>
           )}

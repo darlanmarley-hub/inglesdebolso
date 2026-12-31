@@ -159,10 +159,10 @@ export const BrowserView: React.FC<BrowserViewProps> = ({
                     )}
                     {getStatusBadge(card.id)}
                   </div>
-                  <p className="font-bold text-slate-900 text-sm sm:text-base">
+                  <p className="font-bold text-slate-900 text-base">
                     {card.english}
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <p className="text-sm text-slate-600">
                     {card.portuguese}
                   </p>
                   {srsMap[card.id]?.interval > 0 && (
@@ -176,13 +176,13 @@ export const BrowserView: React.FC<BrowserViewProps> = ({
                 <button
                   onClick={() => handlePlay(card)}
                   title="Ouvir frase"
-                  className={`p-2.5 rounded-xl border shrink-0 transition-colors ${
+                  className={`p-3 sm:p-2.5 rounded-xl border shrink-0 transition-colors ${
                     isPlaying
                       ? 'bg-blue-600 text-white border-blue-600'
                       : 'bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-600 border-slate-200'
                   }`}
                 >
-                  <Volume2 className={`w-4 h-4 ${isPlaying ? 'animate-pulse' : ''}`} />
+                  <Volume2 className={`w-5 h-5 sm:w-4 sm:h-4 ${isPlaying ? 'animate-pulse' : ''}`} />
                 </button>
               </div>
             );
