@@ -234,9 +234,14 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             </span>
           )}
 
-          <h1 className="text-[28px] sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-7">
+          <button
+            type="button"
+            onClick={() => playAudio(currentCard.english, 1.0)}
+            title="Toque para ouvir a frase em inglês"
+            className="text-[28px] sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-7 text-center cursor-pointer hover:text-blue-700 active:scale-[0.98] transition-all select-none focus:outline-none"
+          >
             {currentCard.english}
-          </h1>
+          </button>
 
           <div className="flex items-center justify-center gap-3">
             <button

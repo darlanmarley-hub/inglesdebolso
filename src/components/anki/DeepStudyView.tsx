@@ -319,9 +319,13 @@ export const DeepStudyView: React.FC = () => {
 
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <p className="text-base sm:text-sm font-bold text-slate-900">
+                  <button
+                    type="button"
+                    onClick={() => handleSpeak(item.id, item.english, 1.0)}
+                    className="text-base sm:text-sm font-bold text-slate-900 hover:text-blue-700 text-left cursor-pointer active:opacity-80 transition-colors"
+                  >
                     {item.english}
-                  </p>
+                  </button>
                   <p className="text-sm sm:text-xs font-medium text-emerald-700">
                     {item.portuguese}
                   </p>

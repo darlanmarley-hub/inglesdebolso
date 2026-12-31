@@ -159,9 +159,13 @@ export const BrowserView: React.FC<BrowserViewProps> = ({
                     )}
                     {getStatusBadge(card.id)}
                   </div>
-                  <p className="font-bold text-slate-900 text-base">
+                  <button
+                    type="button"
+                    onClick={() => handlePlay(card)}
+                    className="font-bold text-slate-900 hover:text-blue-700 text-base text-left cursor-pointer active:opacity-80 transition-colors block"
+                  >
                     {card.english}
-                  </p>
+                  </button>
                   <p className="text-sm text-slate-600">
                     {card.portuguese}
                   </p>
