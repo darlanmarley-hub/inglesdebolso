@@ -215,9 +215,9 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   const intervals = previewIntervals(cardState);
 
   return (
-    <div className="max-w-xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col min-h-[calc(100vh-84px)] animate-fade-in">
+    <div className="max-w-xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col animate-fade-in">
       {/* Top Study Bar */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3">
         <button
           onClick={() => {
             speechService.cancel();
@@ -242,11 +242,11 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
         </div>
       </div>
 
-      {/* Minimalist Flashcard */}
-      <div className="flex-1 flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-        <div className="flex flex-col items-center text-center my-auto py-4">
+      {/* Compact Flashcard */}
+      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-7">
+        <div className="flex flex-col items-center text-center pt-1 pb-2">
           {currentDeck && (
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-sm font-semibold mb-6">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs sm:text-sm font-semibold mb-4">
               <span>{currentDeck.icon}</span>
               <span>{currentDeck.name}</span>
             </span>
@@ -256,7 +256,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             type="button"
             onClick={() => playAudio(currentCard.english, 1.0)}
             title="Toque para ouvir a frase em inglês"
-            className="text-[28px] sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-7 text-center cursor-pointer hover:text-blue-700 active:scale-[0.98] transition-all select-none focus:outline-none"
+            className="text-[26px] sm:text-3xl font-extrabold text-slate-900 leading-snug max-w-lg mb-5 text-center cursor-pointer hover:text-blue-700 active:scale-[0.98] transition-all select-none focus:outline-none"
           >
             {currentCard.english}
           </button>
@@ -264,7 +264,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
           <div className="flex items-center justify-center gap-3">
             <button
               onClick={() => playAudio(currentCard.english, 1.0)}
-              className={`px-5 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all border ${
+              className={`px-5 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all border ${
                 isPlaying
                   ? 'bg-blue-600 text-white border-blue-600'
                   : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
@@ -277,7 +277,7 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
             <button
               onClick={() => playAudio(currentCard.english, 0.7)}
               title="Ouvir devagar (0.7x)"
-              className="px-4 py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
             >
               <Turtle className="w-5 h-5 text-slate-600" />
               <span>Devagar</span>
@@ -287,15 +287,15 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
 
         {/* Back of Card: Clean Portuguese Translation Only */}
         {isRevealed && (
-          <div className="border-t border-slate-200 pt-6 mt-4 text-center animate-fade-in">
-            <p className="text-2xl sm:text-3xl font-extrabold text-emerald-700 leading-snug">
+          <div className="border-t border-slate-200 pt-4 mt-4 text-center animate-fade-in">
+            <p className="text-xl sm:text-2xl font-extrabold text-emerald-700 leading-snug">
               {currentCard.portuguese}
             </p>
           </div>
         )}
 
         {/* Bottom Action Area */}
-        <div className="mt-8 pt-4 border-t border-slate-100">
+        <div className="mt-5 pt-4 border-t border-slate-100">
           {!isRevealed ? (
             <button
               onClick={() => setIsRevealed(true)}
